@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { formatDateTime, formatPrice } from "@/lib/format";
+import { formatAddress, formatDateTime, formatPrice } from "@/lib/format";
 import { getOrderById } from "@/lib/orders/queries";
 
 import styles from "../orders.module.css";
@@ -50,9 +50,26 @@ async function OrderDetails({
         <dd>{formatDateTime(order.createdAt)}</dd>
         <dt>Email</dt>
         <dd>{order.email ?? "—"}</dd>
+        <dt>Name</dt>
+        <dd>{order.customerName ?? "—"}</dd>
+        <dt>Phone</dt>
+        <dd>{order.phone ?? "—"}</dd>
         <dt>Stripe session</dt>
         <dd>{order.stripeSessionId}</dd>
       </dl>
+      <h2 className={styles.subtitle}>Shipping</h2>
+      {order.shippingAddress ? (
+        <address className={styles.address}>
+          {formatAddress(order.shippingAddress).map((line, index) => (
+            <span key={index}>
+              {line}
+              <br />
+            </span>
+          ))}
+        </address>
+      ) : (
+        <p className={styles.address}>No shipping address</p>
+      )}
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>

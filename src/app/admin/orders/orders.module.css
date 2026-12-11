@@ -78,6 +78,19 @@
   overflow-wrap: anywhere;
 }
 
+.subtitle {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.address {
+  margin-bottom: 32px;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.6;
+}
+
 .muted {
   padding: 48px 0;
   text-align: center;
