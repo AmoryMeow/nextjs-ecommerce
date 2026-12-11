@@ -2,6 +2,7 @@ import { relations } from "drizzle-orm";
 import {
   boolean,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -33,10 +34,23 @@ export type Product = typeof products.$inferSelect;
 
 export type NewProduct = typeof products.$inferInsert;
 
+export type ShippingAddress = {
+  name: string;
+  line1: string | null;
+  line2: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  country: string | null;
+};
+
 export const orders = pgTable("orders", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   stripeSessionId: text("stripe_session_id").notNull().unique(),
   email: text("email"),
+  customerName: text("customer_name"),
+  phone: text("phone"),
+  shippingAddress: jsonb("shipping_address").$type<ShippingAddress>(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

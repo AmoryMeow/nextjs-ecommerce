@@ -44,6 +44,12 @@ export async function checkout(): Promise<void> {
     line_items: lineItems,
     success_url: `${getSiteUrl()}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${getSiteUrl()}/cart`,
+    shipping_address_collection: {
+      allowed_countries: ["US", "CA", "GB", "DE", "FR", "NL"],
+    },
+    phone_number_collection: {
+      enabled: true,
+    },
   });
 
   if (!session.url) {

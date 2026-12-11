@@ -3,7 +3,7 @@ import "server-only";
 import type Stripe from "stripe";
 
 import { db } from "@/db";
-import { orderItems, orders } from "@/db/schema";
+import { orderItems, orders, type ShippingAddress } from "@/db/schema";
 import { stripe } from "@/lib/stripe";
 
 /**
@@ -38,12 +38,28 @@ export async function fulfillCheckoutSession(
     };
   });
 
+  const shipping = session.collected_information?.shipping_details;
+  const shippingAddress: ShippingAddress | null = shipping
+    ? {
+        name: shipping.name,
+        line1: shipping.address.line1,
+        line2: shipping.address.line2,
+        city: shipping.address.city,
+        state: shipping.address.state,
+        postalCode: shipping.address.postal_code,
+        country: shipping.address.country,
+      }
+    : null;
+
   return db.transaction(async (tx) => {
     const [order] = await tx
       .insert(orders)
       .values({
         stripeSessionId: session.id,
         email: session.customer_details?.email ?? null,
+        customerName: session.customer_details?.name ?? null,
+        phone: session.customer_details?.phone ?? null,
+        shippingAddress,
         totalCents: session.amount_total ?? 0,
       })
       .onConflictDoNothing({ target: orders.stripeSessionId })
