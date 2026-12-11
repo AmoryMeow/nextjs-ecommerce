@@ -11,7 +11,7 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 - **Catalog** with search and category filters kept in the URL
 - **Product pages**, prerendered and cached, with Open Graph and JSON-LD metadata
 - **Cart** stored in a cookie, updated with Server Actions and optimistic UI
-- **Checkout** through Stripe Checkout (test mode); paid orders are saved by a signed webhook
+- **Checkout** through Stripe Checkout (test mode); paid orders are saved by a signed webhook and, as a fallback, when the customer returns to the store
 - **Admin panel** behind a login: edit products, browse orders
 - **SEO**: `robots.txt`, `sitemap.xml`, canonical URLs
 
