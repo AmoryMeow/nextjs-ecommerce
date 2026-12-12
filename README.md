@@ -10,6 +10,7 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 
 - **Catalog** with search and category filters kept in the URL
 - **Product pages**, prerendered and cached, with Open Graph and JSON-LD metadata
+- **Quick view**: a product opens in a modal over the catalog (parallel + intercepting routes); a direct link or reload shows the full page
 - **Cart** stored in a cookie, updated with Server Actions and optimistic UI
 - **Checkout** through Stripe Checkout (test mode) with shipping address and phone collection
 - **Order lifecycle**: an order is saved as `pending` when checkout starts; a signed webhook marks it `paid` or `expired` (with a fallback when the customer returns to the store)
@@ -18,7 +19,7 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 
 ## Tech stack
 
-- [Next.js](https://nextjs.org) 16 (App Router, Cache Components, Server Actions, Proxy)
+- [Next.js](https://nextjs.org) 16 (App Router, Cache Components, Partial Prefetching, Server Actions, Proxy, parallel and intercepting routes)
 - [React](https://react.dev) 19
 - [TypeScript](https://www.typescriptlang.org) (strict mode)
 - [PostgreSQL](https://www.postgresql.org) 17 with [Drizzle ORM](https://orm.drizzle.team)

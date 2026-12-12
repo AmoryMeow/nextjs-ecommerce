@@ -17,6 +17,9 @@ test("shopper adds a product to the cart and changes the quantity", async ({
   await page.getByRole("button", { name: "Add to cart" }).click();
   await expect(cartLink).toHaveText("Cart1");
 
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
   await cartLink.click();
   await expect(page).toHaveURL("/cart");
   await expect(
@@ -42,4 +45,28 @@ test("search filters the catalog by name", async ({ page }) => {
   await expect(page).toHaveURL("/products?q=watch");
   await expect(page.getByRole("heading", { level: 2 })).toHaveCount(3);
   await expect(page.getByText("3 products")).toBeVisible();
+});
+
+test("product opens in a modal from the catalog and as a page on reload", async ({
+  page,
+}) => {
+  await page.goto("/products");
+  await page.getByRole("link", { name: "Pulse Earbuds" }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Product details" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL("/products/pulse-earbuds");
+  await expect(
+    dialog.getByRole("heading", { level: 1, name: "Pulse Earbuds" }),
+  ).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page).toHaveURL("/products");
+
+  await page.goto("/products/pulse-earbuds");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Pulse Earbuds" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
