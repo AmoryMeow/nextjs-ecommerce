@@ -42,9 +42,9 @@ export default async function CatalogPage({
         <p className={styles.empty}>No products found.</p>
       ) : (
         <ul className={styles.grid}>
-          {products.map((product) => (
+          {products.map((product, index) => (
             <li key={product.id}>
-              <ProductCard product={product} />
+              <ProductCard product={product} eager={index < 4} />
             </li>
           ))}
         </ul>

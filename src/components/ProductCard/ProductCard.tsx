@@ -6,11 +6,9 @@ import type { Product } from "@/lib/products/types";
 
 import styles from "./ProductCard.module.css";
 
-type ProductCardProps = {
-  product: Product;
-};
+type ProductCardProps = { product: Product; eager?: boolean };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, eager = false }: ProductCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
@@ -20,6 +18,8 @@ export function ProductCard({ product }: ProductCardProps) {
           alt={product.name}
           fill
           sizes="(max-width: 544px) 100vw, (max-width: 800px) 50vw, (max-width: 1056px) 33vw, 264px"
+          // Images in the first row are visible right away, so do not lazy-load them.
+          loading={eager ? "eager" : "lazy"}
         />
       </div>
       <div className={styles.body}>
