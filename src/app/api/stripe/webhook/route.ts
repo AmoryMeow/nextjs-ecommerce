@@ -1,6 +1,6 @@
 import type Stripe from "stripe";
 
-import { fulfillCheckoutSession } from "@/lib/orders/fulfill";
+import { markOrderExpired, markOrderPaid } from "@/lib/orders/mutations";
 import { stripe } from "@/lib/stripe";
 
 export async function POST(request: Request) {
@@ -20,8 +20,13 @@ export async function POST(request: Request) {
     return new Response("Invalid signature", { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed") {
-    await fulfillCheckoutSession(event.data.object);
+  switch (event.type) {
+    case "checkout.session.completed":
+      await markOrderPaid(event.data.object);
+      break;
+    case "checkout.session.expired":
+      await markOrderExpired(event.data.object.id);
+      break;
   }
 
   return Response.json({ received: true });

@@ -1,0 +1,18 @@
+"use server";
+
+import { refresh } from "next/cache";
+
+import type { OrderStatus } from "@/db/schema";
+import { advanceOrderStatus } from "@/lib/orders/mutations";
+import { isOrderStatus } from "@/lib/orders/status";
+
+export async function advanceOrder(
+  orderId: number,
+  from: OrderStatus,
+): Promise<void> {
+  if (!Number.isInteger(orderId) || !isOrderStatus(from)) return;
+
+  await advanceOrderStatus(orderId, from);
+
+  refresh();
+}

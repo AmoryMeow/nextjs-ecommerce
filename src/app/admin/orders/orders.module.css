@@ -16,6 +16,69 @@
   color: var(--foreground);
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.filter:hover {
+  color: var(--foreground);
+}
+
+.filterActive {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.filterActive:hover {
+  color: var(--background);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.heading .title {
+  margin-bottom: 0;
+}
+
+.actions {
+  margin-bottom: 32px;
+}
+
+.advance {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.advance:hover {
+  opacity: 0.85;
+}
+
 .tableWrapper {
   overflow-x: auto;
 }

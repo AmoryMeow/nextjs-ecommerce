@@ -44,9 +44,19 @@ export type ShippingAddress = {
   country: string | null;
 };
 
+export const orderStatusEnum = pgEnum("order_status", [
+  "pending",
+  "paid",
+  "processing",
+  "shipped",
+  "delivered",
+  "expired",
+]);
+
 export const orders = pgTable("orders", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   stripeSessionId: text("stripe_session_id").notNull().unique(),
+  status: orderStatusEnum("status").notNull().default("pending"),
   email: text("email"),
   customerName: text("customer_name"),
   phone: text("phone"),
@@ -71,6 +81,8 @@ export const orderItems = pgTable("order_items", {
 export type Order = typeof orders.$inferSelect;
 
 export type OrderItem = typeof orderItems.$inferSelect;
+
+export type OrderStatus = (typeof orderStatusEnum.enumValues)[number];
 
 export const ordersRelations = relations(orders, ({ many }) => ({
   items: many(orderItems),

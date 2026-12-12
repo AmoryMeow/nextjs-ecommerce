@@ -3,8 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { OrderStatusBadge } from "@/components/OrderStatusBadge/OrderStatusBadge";
 import { formatAddress, formatDateTime, formatPrice } from "@/lib/format";
+import { advanceOrder } from "@/lib/orders/actions";
 import { getOrderById } from "@/lib/orders/queries";
+import { getNextStatus, STATUS_LABELS } from "@/lib/orders/status";
 
 import styles from "../orders.module.css";
 
@@ -42,9 +45,24 @@ async function OrderDetails({
     notFound();
   }
 
+  const nextStatus = getNextStatus(order.status);
+
   return (
     <>
-      <h1 className={styles.title}>Order #{order.id}</h1>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>Order #{order.id}</h1>
+        <OrderStatusBadge status={order.status} />
+      </div>
+      {nextStatus && (
+        <form
+          className={styles.actions}
+          action={advanceOrder.bind(null, order.id, order.status)}
+        >
+          <button type="submit" className={styles.advance}>
+            Mark as {STATUS_LABELS[nextStatus]}
+          </button>
+        </form>
+      )}
       <dl className={styles.meta}>
         <dt>Date</dt>
         <dd>{formatDateTime(order.createdAt)}</dd>

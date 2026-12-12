@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import type Stripe from "stripe";
 
 import { CART_COOKIE } from "@/lib/cart/cookie";
-import { fulfillCheckoutSession } from "@/lib/orders/fulfill";
+import { markOrderPaid } from "@/lib/orders/mutations";
 import { stripe } from "@/lib/stripe";
 
 export async function GET(request: NextRequest) {
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   if (session.payment_status === "paid") {
     (await cookies()).delete(CART_COOKIE);
     try {
-      await fulfillCheckoutSession(session);
+      await markOrderPaid(session);
     } catch (error) {
       console.error("Failed to fulfill checkout session", sessionId, error);
     }

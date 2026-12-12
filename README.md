@@ -11,8 +11,9 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 - **Catalog** with search and category filters kept in the URL
 - **Product pages**, prerendered and cached, with Open Graph and JSON-LD metadata
 - **Cart** stored in a cookie, updated with Server Actions and optimistic UI
-- **Checkout** through Stripe Checkout (test mode); paid orders are saved by a signed webhook and, as a fallback, when the customer returns to the store
-- **Admin panel** behind a login: edit products, browse orders
+- **Checkout** through Stripe Checkout (test mode) with shipping address and phone collection
+- **Order lifecycle**: an order is saved as `pending` when checkout starts; a signed webhook marks it `paid` or `expired` (with a fallback when the customer returns to the store)
+- **Admin panel** behind a login: edit products, filter orders by status, move paid orders through `processing → shipped → delivered`
 - **SEO**: `robots.txt`, `sitemap.xml`, canonical URLs
 
 ## Tech stack
@@ -74,10 +75,16 @@ Stripe can't reach `localhost`, so the Stripe CLI forwards webhook events to the
 
 ```bash
 stripe login
-stripe listen --events checkout.session.completed --forward-to localhost:3000/api/stripe/webhook
+stripe listen --events checkout.session.completed,checkout.session.expired --forward-to localhost:3000/api/stripe/webhook
 ```
 
 Copy the printed `whsec_…` secret into `STRIPE_WEBHOOK_SECRET` and restart `npm run dev`. Pay with the test card `4242 4242 4242 4242`, any future date and any CVC.
+
+An unpaid Checkout Session expires after 30 minutes. To test the `expired` status without waiting, expire it by hand (the id is in the order's `stripe_session_id`):
+
+```bash
+stripe checkout sessions expire cs_test_...
+```
 
 ### Environment variables
 
@@ -122,7 +129,7 @@ The app is deployed on **Vercel**, with the database on **Neon** (Postgres 17). 
 - **Continuous deployment.** Vercel is connected to this GitHub repository. Every push to `main` creates a production deployment; pushes to other branches and pull requests get preview deployments on their own URLs.
 - **CI** runs separately in GitHub Actions on every push and pull request: lint, types, formatting, unit tests and Playwright tests against a throwaway Postgres.
 - **Environment variables** are set in Vercel (Project → Settings → Environment Variables), with production values that differ from local ones. After changing a variable, redeploy for it to take effect.
-- **Stripe webhook.** An event destination in the Stripe dashboard sends `checkout.session.completed` to `https://cartly-store.vercel.app/api/stripe/webhook`. Its signing secret is `STRIPE_WEBHOOK_SECRET` in Vercel. The API key and the webhook must belong to the same Stripe sandbox.
+- **Stripe webhook.** An event destination in the Stripe dashboard sends `checkout.session.completed` and `checkout.session.expired` to `https://cartly-store.vercel.app/api/stripe/webhook`. Its signing secret is `STRIPE_WEBHOOK_SECRET` in Vercel. The API key and the webhook must belong to the same Stripe sandbox.
 
 ### Database migrations in production
 
@@ -150,7 +157,7 @@ src/
     auth/            # Session cookie and admin login
     cart/            # Cart cookie and cart actions
     checkout/        # Stripe Checkout session
-    orders/          # Order queries and webhook fulfillment
+    orders/          # Order queries, status changes and admin actions
     products/        # Product queries, validation and actions
   proxy.ts           # Redirects guests away from /admin
 drizzle/             # SQL migrations (committed)
