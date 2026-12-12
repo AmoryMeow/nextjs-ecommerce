@@ -1,0 +1,94 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 769px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+.media {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: var(--surface);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.line {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.back {
+  width: 120px;
+}
+
+.category {
+  width: 80px;
+  height: 12px;
+}
+
+.name {
+  width: 75%;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.price {
+  width: 100px;
+  height: 24px;
+}
+
+.stock {
+  width: 70px;
+}
+
+.button {
+  width: 150px;
+  height: 48px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: var(--surface);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.medium {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media,
+  .line,
+  .button {
+    animation: none;
+  }
+}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { ProductDetails } from "@/components/ProductDetails/ProductDetails";
+import { ProductDetailsSkeleton } from "@/components/ProductDetails/ProductDetailsSkeleton";
 import { getProductBySlug, getProducts } from "@/lib/products/queries";
 import { getSiteUrl } from "@/lib/site";
 
@@ -37,9 +39,17 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductPage({
+export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense fallback={<ProductDetailsSkeleton />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({
   params,
-}: PageProps<"/products/[slug]">) {
+}: Pick<PageProps<"/products/[slug]">, "params">) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
