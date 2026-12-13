@@ -89,14 +89,16 @@ stripe checkout sessions expire cs_test_...
 
 ### Environment variables
 
-| Variable                | Description                                                                             |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `DATABASE_URL`          | Postgres connection string. The default matches `compose.yaml`                          |
-| `ADMIN_PASSWORD`        | Password for the admin panel                                                            |
-| `SESSION_SECRET`        | Random string that signs the session cookie                                             |
-| `STRIPE_SECRET_KEY`     | Stripe secret key (`sk_test_…` in the sandbox)                                          |
-| `STRIPE_WEBHOOK_SECRET` | Webhook signing secret (`whsec_…`), printed by `stripe listen` locally                  |
-| `SITE_URL`              | Public base URL of the site, used for Stripe redirects, the sitemap and canonical links |
+| Variable                | Description                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`          | Postgres connection string. The default matches `compose.yaml`                                                      |
+| `ADMIN_PASSWORD`        | Password for the admin panel                                                                                        |
+| `SESSION_SECRET`        | Random string that signs the session cookie                                                                         |
+| `STRIPE_SECRET_KEY`     | Stripe secret key (`sk_test_…` in the sandbox)                                                                      |
+| `STRIPE_WEBHOOK_SECRET` | Webhook signing secret (`whsec_…`), printed by `stripe listen` locally                                              |
+| `SITE_URL`              | Public base URL of the site, used for Stripe redirects, the sitemap and canonical links                             |
+| `RESEND_API_KEY`        | Optional. [Resend](https://resend.com) API key for order emails; without it emails are skipped                      |
+| `EMAIL_FROM`            | Sender, e.g. `Cartly <onboarding@resend.dev>`. Without your own domain Resend delivers only to your account's email |
 
 `.env.local` is ignored by git. Never commit real keys.
 

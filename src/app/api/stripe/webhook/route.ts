@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 
+import { queueOrderConfirmation } from "@/lib/orders/emails";
 import { markOrderExpired, markOrderPaid } from "@/lib/orders/mutations";
 import { stripe } from "@/lib/stripe";
 
@@ -21,9 +22,13 @@ export async function POST(request: Request) {
   }
 
   switch (event.type) {
-    case "checkout.session.completed":
-      await markOrderPaid(event.data.object);
+    case "checkout.session.completed": {
+      const orderId = await markOrderPaid(event.data.object);
+
+      if (orderId) queueOrderConfirmation(orderId);
+
       break;
+    }
     case "checkout.session.expired":
       await markOrderExpired(event.data.object.id);
       break;

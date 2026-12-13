@@ -53,12 +53,13 @@ export async function createPendingOrder(
  *
  * The status check in WHERE makes it safe to call more than once and from
  * both the webhook and the return page: only the first call changes the row.
- * Returns false when nothing was updated.
+ * Returns the order id when this call marked it paid, otherwise null, so the
+ * caller knows whether it is the one that should send the confirmation email.
  */
 export async function markOrderPaid(
   session: Stripe.Checkout.Session,
-): Promise<boolean> {
-  if (session.payment_status !== "paid") return false;
+): Promise<number | null> {
+  if (session.payment_status !== "paid") return null;
 
   const shipping = session.collected_information?.shipping_details;
   const shippingAddress: ShippingAddress | null = shipping
@@ -87,7 +88,7 @@ export async function markOrderPaid(
     )
     .returning({ id: orders.id });
 
-  return updated.length > 0;
+  return updated[0]?.id ?? null;
 }
 
 /**

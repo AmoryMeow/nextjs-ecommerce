@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import type Stripe from "stripe";
 
@@ -30,6 +31,9 @@ async function OrderSummary({
   searchParams,
 }: Pick<PageProps<"/checkout/success">, "searchParams">) {
   const { session_id } = await searchParams;
+
+  // The Stripe SDK reads the clock and calls the network outside fetch, so it must run at request time.
+  await connection();
 
   if (typeof session_id !== "string") {
     notFound();
