@@ -117,16 +117,16 @@ export async function markOrderExpired(
  *
  * `from` is the status the admin saw on the page. If the order has changed
  * since then, for example another admin already moved it, nothing happens.
- * Returns false when nothing was updated.
+ * Returns the new status, or null when nothing was updated.
  */
 export async function advanceOrderStatus(
   orderId: number,
   from: OrderStatus,
-): Promise<boolean> {
+): Promise<OrderStatus | null> {
   await requireAdmin();
 
   const to = getNextStatus(from);
-  if (!to) return false;
+  if (!to) return null;
 
   const updated = await db
     .update(orders)
@@ -134,5 +134,5 @@ export async function advanceOrderStatus(
     .where(and(eq(orders.id, orderId), eq(orders.status, from)))
     .returning({ id: orders.id });
 
-  return updated.length > 0;
+  return updated.length > 0 ? to : null;
 }
