@@ -93,6 +93,7 @@ OrderConfirmation.PreviewProps = {
     email: "jane@example.com",
     customerName: "Jane Doe",
     phone: "+1 555 0100",
+    trackingNumber: null,
     shippingAddress: {
       name: "Jane Doe",
       line1: "1 Main St",

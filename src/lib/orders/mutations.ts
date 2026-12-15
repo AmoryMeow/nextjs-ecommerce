@@ -113,7 +113,8 @@ export async function markOrderExpired(
 }
 
 /**
- * Moves an order one step forward (paid → processing → shipped → delivered).
+ * Moves an order one step forward: paid → processing, shipped → delivered.
+ * processing → shipped needs a tracking number, see markOrderShipped.
  *
  * `from` is the status the admin saw on the page. If the order has changed
  * since then, for example another admin already moved it, nothing happens.
@@ -126,7 +127,8 @@ export async function advanceOrderStatus(
   await requireAdmin();
 
   const to = getNextStatus(from);
-  if (!to) return null;
+  // Shipping needs a tracking number, so it goes through markOrderShipped.
+  if (!to || to === "shipped") return null;
 
   const updated = await db
     .update(orders)
@@ -135,4 +137,23 @@ export async function advanceOrderStatus(
     .returning({ id: orders.id });
 
   return updated.length > 0 ? to : null;
+}
+
+/**
+ * Moves a processing order to "shipped" and stores its tracking number.
+ * Returns false when the order is not processing (anymore).
+ */
+export async function markOrderShipped(
+  orderId: number,
+  trackingNumber: string,
+): Promise<boolean> {
+  await requireAdmin();
+
+  const updated = await db
+    .update(orders)
+    .set({ status: "shipped", trackingNumber })
+    .where(and(eq(orders.id, orderId), eq(orders.status, "processing")))
+    .returning({ id: orders.id });
+
+  return updated.length > 0;
 }

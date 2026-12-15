@@ -5,11 +5,12 @@ import { Suspense } from "react";
 
 import { OrderStatusBadge } from "@/components/OrderStatusBadge/OrderStatusBadge";
 import { formatAddress, formatDateTime, formatPrice } from "@/lib/format";
-import { advanceOrder } from "@/lib/orders/actions";
+import { advanceOrder, shipOrder } from "@/lib/orders/actions";
 import { getOrderById } from "@/lib/orders/queries";
 import { getNextStatus, STATUS_LABELS } from "@/lib/orders/status";
 
 import styles from "../orders.module.css";
+import { ShipOrderForm } from "./ShipOrderForm";
 
 export const metadata: Metadata = {
   title: "Order",
@@ -53,16 +54,21 @@ async function OrderDetails({
         <h1 className={styles.title}>Order #{order.id}</h1>
         <OrderStatusBadge status={order.status} />
       </div>
-      {nextStatus && (
-        <form
-          className={styles.actions}
-          action={advanceOrder.bind(null, order.id, order.status)}
-        >
-          <button type="submit" className={styles.advance}>
-            Mark as {STATUS_LABELS[nextStatus]}
-          </button>
-        </form>
+      {order.status === "processing" ? (
+        <ShipOrderForm action={shipOrder.bind(null, order.id)} />
+      ) : (
+        nextStatus && (
+          <form
+            className={styles.actions}
+            action={advanceOrder.bind(null, order.id, order.status)}
+          >
+            <button type="submit" className={styles.advance}>
+              Mark as {STATUS_LABELS[nextStatus]}
+            </button>
+          </form>
+        )
       )}
+
       <dl className={styles.meta}>
         <dt>Date</dt>
         <dd>{formatDateTime(order.createdAt)}</dd>
@@ -72,6 +78,8 @@ async function OrderDetails({
         <dd>{order.customerName ?? "—"}</dd>
         <dt>Phone</dt>
         <dd>{order.phone ?? "—"}</dd>
+        <dt>Tracking</dt>
+        <dd>{order.trackingNumber ?? "—"}</dd>
         <dt>Stripe session</dt>
         <dd>{order.stripeSessionId}</dd>
       </dl>

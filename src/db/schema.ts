@@ -61,6 +61,7 @@ export const orders = pgTable("orders", {
   customerName: text("customer_name"),
   phone: text("phone"),
   shippingAddress: jsonb("shipping_address").$type<ShippingAddress>(),
+  trackingNumber: text("tracking_number"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

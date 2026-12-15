@@ -82,6 +82,14 @@ export const address: CSSProperties = {
   lineHeight: 1.6,
 };
 
+export const tracking: CSSProperties = {
+  margin: 0,
+  fontFamily: "'SF Mono', Menlo, Consolas, monospace",
+  fontSize: "18px",
+  fontWeight: 600,
+  letterSpacing: "1px",
+};
+
 export const button: CSSProperties = {
   display: "inline-block",
   padding: "12px 24px",

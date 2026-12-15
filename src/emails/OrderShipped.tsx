@@ -31,6 +31,12 @@ export default function OrderShipped({ order }: OrderShippedProps) {
             Hi {order.customerName ?? "there"}, good news: order #{order.id} has
             shipped.
           </Text>
+          {order.trackingNumber && (
+            <Section>
+              <Text style={styles.sectionTitle}>Tracking number</Text>
+              <Text style={styles.tracking}>{order.trackingNumber}</Text>
+            </Section>
+          )}
           <Section>
             <Text style={styles.sectionTitle}>In this package</Text>
             {order.items.map((item) => (
@@ -70,6 +76,7 @@ OrderShipped.PreviewProps = {
     email: "jane@example.com",
     customerName: "Jane Doe",
     phone: "+1 555 0100",
+    trackingNumber: "1Z999AA10123456784",
     shippingAddress: {
       name: "Jane Doe",
       line1: "1 Main St",
