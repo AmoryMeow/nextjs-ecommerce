@@ -25,3 +25,27 @@ export function pickFeatured(products: Product[]): Product[] {
     ),
   ).filter((product): product is Product => product !== undefined);
 }
+
+/** Products to suggest next to the given one: its category first, then other products in stock. */
+export function getRelatedProducts(
+  products: Product[],
+  slug: string,
+  limit = 4,
+): Product[] {
+  const current = products.find((product) => product.slug === slug);
+  if (!current) return [];
+
+  const sameCategory = products.filter(
+    (product) => product.category === current.category && product.slug !== slug,
+  );
+
+  const others = products.filter(
+    (product) => product.category !== current.category && product.inStock,
+  );
+
+  return [
+    ...sameCategory.filter((product) => product.inStock),
+    ...sameCategory.filter((product) => !product.inStock),
+    ...others,
+  ].slice(0, limit);
+}

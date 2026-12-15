@@ -45,7 +45,7 @@ export default async function HomePage() {
         <ul className={styles.grid}>
           {featured.map((product) => (
             <li key={product.id}>
-              <ProductCard product={product} />
+              <ProductCard product={product} headingLevel={3} />
             </li>
           ))}
         </ul>

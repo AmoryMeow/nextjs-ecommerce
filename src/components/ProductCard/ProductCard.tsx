@@ -6,9 +6,20 @@ import type { Product } from "@/lib/products/types";
 
 import styles from "./ProductCard.module.css";
 
-type ProductCardProps = { product: Product; eager?: boolean };
+type ProductCardProps = {
+  product: Product;
+  eager?: boolean;
+  /** Heading level of the product name; use 3 when the card sits under a section h2. */
+  headingLevel?: 2 | 3;
+};
 
-export function ProductCard({ product, eager = false }: ProductCardProps) {
+export function ProductCard({
+  product,
+  eager = false,
+  headingLevel = 2,
+}: ProductCardProps) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
+
   return (
     <article className={styles.card}>
       <div className={styles.media}>
@@ -24,11 +35,11 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
       </div>
       <div className={styles.body}>
         <p className={styles.category}>{product.category}</p>
-        <h2 className={styles.name}>
+        <Heading className={styles.name}>
           <Link href={`/products/${product.slug}`} className={styles.link}>
             {product.name}
           </Link>
-        </h2>
+        </Heading>
         <p className={styles.description}>{product.description}</p>
         <div className={styles.footer}>
           <span className={styles.price}>

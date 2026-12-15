@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { ProductDetails } from "@/components/ProductDetails/ProductDetails";
 import { ProductDetailsSkeleton } from "@/components/ProductDetails/ProductDetailsSkeleton";
+import { RelatedProducts } from "@/components/RelatedProducts/RelatedProducts";
 import { getProductBySlug, getProducts } from "@/lib/products/queries";
 import { getSiteUrl } from "@/lib/site";
 
@@ -83,6 +84,7 @@ async function ProductContent({
       />
 
       <ProductDetails product={product} />
+      <RelatedProducts slug={product.slug} />
     </>
   );
 }
