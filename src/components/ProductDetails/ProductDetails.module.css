@@ -88,6 +88,18 @@
   color: var(--muted);
 }
 
+.fullDetails {
+  align-self: flex-start;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.fullDetails:hover {
+  text-decoration: underline;
+}
+
 .addToCart {
   align-self: flex-start;
   margin-top: 8px;

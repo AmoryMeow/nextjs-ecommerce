@@ -19,12 +19,7 @@ export function ProductDetails({
 }: ProductDetailsProps) {
   return (
     <article className={styles.wrapper}>
-      {inModal ? (
-        // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load skips the interception, so the full product page opens
-        <a href={`/products/${product.slug}`} className={styles.back}>
-          View full details →
-        </a>
-      ) : (
+      {!inModal && (
         <Link href="/products" className={styles.back}>
           ← Back to catalog
         </Link>
@@ -60,6 +55,15 @@ export function ProductDetails({
             </button>
           </form>
           <p className={styles.description}>{product.description}</p>
+          {inModal && (
+            // A plain <a> forces a full page load, which skips the interception and opens the full product page.
+            <a
+              href={`/products/${product.slug}`}
+              className={styles.fullDetails}
+            >
+              View full details →
+            </a>
+          )}
         </div>
       </div>
     </article>
