@@ -26,5 +26,5 @@ async function ModalContent({
 
   if (!product) notFound();
 
-  return <ProductDetails product={product} />;
+  return <ProductDetails product={product} inModal />;
 }

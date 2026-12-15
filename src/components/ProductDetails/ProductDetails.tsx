@@ -9,14 +9,26 @@ import styles from "./ProductDetails.module.css";
 
 type ProductDetailsProps = {
   product: Product;
+  /** Rendered inside the quick view modal instead of a full page. */
+  inModal?: boolean;
 };
 
-export function ProductDetails({ product }: ProductDetailsProps) {
+export function ProductDetails({
+  product,
+  inModal = false,
+}: ProductDetailsProps) {
   return (
     <article className={styles.wrapper}>
-      <Link href="/products" className={styles.back}>
-        ← Back to catalog
-      </Link>
+      {inModal ? (
+        // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load skips the interception, so the full product page opens
+        <a href={`/products/${product.slug}`} className={styles.back}>
+          View full details →
+        </a>
+      ) : (
+        <Link href="/products" className={styles.back}>
+          ← Back to catalog
+        </Link>
+      )}
       <div className={styles.layout}>
         <div className={styles.media}>
           <Image
