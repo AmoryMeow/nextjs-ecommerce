@@ -9,10 +9,17 @@ type CategoryFilterProps = {
   activeCategory: ProductCategory | undefined;
   /** Current search query; kept in the links so switching category doesn't reset the search. */
   query?: string;
+  /** Whether the in-stock filter is on; kept in the links so switching category doesn't reset it. */
+  inStockOnly?: boolean;
 };
 
-export function CategoryFilter({ activeCategory, query }: CategoryFilterProps) {
+export function CategoryFilter({
+  activeCategory,
+  query,
+  inStockOnly,
+}: CategoryFilterProps) {
   const q = query || undefined;
+  const inStock = inStockOnly ? "1" : undefined;
 
   return (
     <nav aria-label="Categories">
@@ -20,7 +27,7 @@ export function CategoryFilter({ activeCategory, query }: CategoryFilterProps) {
         <li>
           <Link
             className={styles.link}
-            href={{ pathname: "/products", query: { q } }}
+            href={{ pathname: "/products", query: { q, inStock } }}
             aria-current={activeCategory === undefined ? "page" : undefined}
           >
             All
@@ -30,7 +37,7 @@ export function CategoryFilter({ activeCategory, query }: CategoryFilterProps) {
           <li key={category}>
             <Link
               className={styles.link}
-              href={{ pathname: "/products", query: { category, q } }}
+              href={{ pathname: "/products", query: { category, q, inStock } }}
               aria-current={activeCategory === category ? "page" : undefined}
             >
               {category}
