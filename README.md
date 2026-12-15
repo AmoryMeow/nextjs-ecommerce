@@ -6,15 +6,37 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 
 **Live demo:** [cartly-store.vercel.app](https://cartly-store.vercel.app). Payments run in Stripe test mode: use the card `4242 4242 4242 4242` with any future date and any CVC. No real money is charged.
 
+## Screenshots
+
+| Catalog with filters                                                        | Cart                                                                |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![Catalog filtered to products in stock](docs/screenshots/catalog.png)      | ![Cart with two products](docs/screenshots/cart.png)                |
+| **Stripe Checkout (test mode)**                                             | **Admin: orders**                                                   |
+| ![Stripe Checkout filled with the test card](docs/screenshots/checkout.png) | ![Admin order list with status filters](docs/screenshots/admin.png) |
+
+## Performance
+
+Lighthouse 13.6 on the live site with mobile emulation (December 2026).
+
+**Home page**
+
+![Lighthouse scores for the home page: performance 99, accessibility 100, best practices 100, SEO 100](docs/screenshots/lighthouse-home.png)
+
+**Product page**
+
+![Lighthouse scores for a product page: performance 98, accessibility 100, best practices 100, SEO 100](docs/screenshots/lighthouse-product.png)
+
 ## Features
 
-- **Catalog** with search and category filters kept in the URL
-- **Product pages**, prerendered and cached, with Open Graph and JSON-LD metadata
+- **Home page** with categories, featured products and a product collage, prerendered from cached data
+- **Catalog** with search, category and in-stock filters kept in the URL
+- **Product pages**, prerendered and cached, with Open Graph and JSON-LD metadata and related products
 - **Quick view**: a product opens in a modal over the catalog (parallel + intercepting routes); a direct link or reload shows the full page
 - **Cart** stored in a cookie, updated with Server Actions and optimistic UI
 - **Checkout** through Stripe Checkout (test mode) with shipping address and phone collection
 - **Order lifecycle**: an order is saved as `pending` when checkout starts; a signed webhook marks it `paid` or `expired` (with a fallback when the customer returns to the store)
-- **Admin panel** behind a login: edit products, filter orders by status, move paid orders through `processing → shipped → delivered`
+- **Order emails** built with React Email and sent through Resend after the response (`after()`): a confirmation after payment and a shipping notice with the tracking number
+- **Admin panel** behind a login: edit products, filter orders by status, move paid orders through `processing → shipped → delivered`; shipping requires a tracking number
 - **SEO**: `robots.txt`, `sitemap.xml`, canonical URLs
 
 ## Tech stack
@@ -24,6 +46,7 @@ A small online store built with the Next.js App Router: a product catalog, a coo
 - [TypeScript](https://www.typescriptlang.org) (strict mode)
 - [PostgreSQL](https://www.postgresql.org) 17 with [Drizzle ORM](https://orm.drizzle.team)
 - [Stripe](https://stripe.com) Checkout and webhooks
+- [Resend](https://resend.com) and [React Email](https://react.email) for order emails
 - [Zod](https://zod.dev) for form validation
 - [jose](https://github.com/panva/jose) for signed session cookies (JWT)
 - [CSS Modules](https://nextjs.org/docs/app/getting-started/css#css-modules)
@@ -122,6 +145,7 @@ stripe checkout sessions expire cs_test_...
 | `npm run db:migrate`   | Apply pending migrations                            |
 | `npm run db:seed`      | Replace the products with the demo data             |
 | `npm run db:studio`    | Open Drizzle Studio to browse the database          |
+| `npm run email:dev`    | Preview the email templates on port 3300            |
 
 Before the first `npm run test:e2e`, install the browser once with `npx playwright install chromium`.
 
@@ -156,6 +180,7 @@ src/
     robots.ts, sitemap.ts
   components/        # UI components, each with its CSS Module
   db/                # Drizzle schema, client and seed data
+  emails/            # React Email templates (preview with `npm run email:dev`)
   lib/               # Server Actions, data access and pure helpers
     auth/            # Session cookie and admin login
     cart/            # Cart cookie and cart actions
@@ -165,6 +190,7 @@ src/
   proxy.ts           # Redirects guests away from /admin
 drizzle/             # SQL migrations (committed)
 e2e/                 # Playwright tests
+docs/screenshots/    # Images used in this README
 ```
 
 Unit tests live next to the code they test (`*.test.ts`). Imports from `src/` use the `@/*` alias, e.g. `import { db } from "@/db"`.
