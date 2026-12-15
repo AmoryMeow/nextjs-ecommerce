@@ -1,0 +1,56 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 168px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.15s;
+}
+
+.tile:hover {
+  border-color: var(--foreground);
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  text-transform: capitalize;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.arrow {
+  font-size: 18px;
+  color: var(--foreground);
+  transition: transform 0.15s;
+}
+
+.tile:hover .arrow {
+  transform: translateX(4px);
+}
